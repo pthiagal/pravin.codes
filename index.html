@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pravin Thiagalingam</title>
+<meta name="claude:search" content="A personal portfolio site for a software engineering leader, told as three chapters: intelligent home devices, in-vehicle voice systems, and a cloud ambient AI platform. It has a detailed event-driven architecture diagram, key figures, a career timeline, skills for backend and full-stack roles, and contact links. Clean white and concrete grey design with a yellow accent, like an architect's monograph or résumé website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b3b3ab);
+--con:light-dark(#d8d8d4,#2b2b29);--con2:light-dark(#ececE9,#232322);--line:light-dark(#c4c4bf,#3d3d3a);
+--y:#ffe600;--yk:#111111;--box:light-dark(#ffffff,#1f1f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.06;margin:0;font-weight:500}
+h2{font-size:clamp(30px,4vw,48px);font-weight:400;max-width:20ch}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--soft)}
+.when{font-size:15px;color:var(--soft);margin-bottom:10px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:20px;align-items:center;padding:6px max(5vw,16px)}
+nav b{font-weight:600;margin-right:auto;white-space:nowrap}
+nav .scroll{display:flex;gap:20px;white-space:nowrap}
+nav a{text-decoration:none;font-size:15px;padding:12px 0;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,68px);font-weight:300;letter-spacing:-.015em}
+.hero .tag{font-size:clamp(20px,2.1vw,26px);margin:18px 0 18px;line-height:1.3;max-width:24ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid var(--ink)}
+.btn.p{background:var(--y);color:var(--yk);border-color:var(--y)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.addr{font-size:15px;color:var(--soft);margin-top:14px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:1.5px solid var(--ink);margin-top:clamp(40px,5vw,64px)}
+.figs div{padding:20px 24px 8px 0}
+.figs b{display:block;font-size:clamp(36px,4.4vw,54px);font-weight:300;line-height:1}
+.figs span{display:block;font-size:15px;color:var(--soft);margin-top:10px;max-width:26ch}
+.figs .hl b{background:var(--y);color:var(--yk);display:inline-block;padding:0 6px}
+.note{font-size:13px;color:var(--soft);margin-top:14px;max-width:none}
+
+.chap{border-top:1px solid var(--line)}
+.chap.alt{background:var(--con2)}
+.chead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);margin-bottom:clamp(28px,4vw,48px)}
+.chead .k{font-size:15px;color:var(--soft);margin-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.item{background:var(--box);padding:26px 24px}
+.item h3{margin-bottom:10px}
+.item p{font-size:16px;margin-bottom:10px}
+.item .res{font-size:15px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.item .res b{background:var(--y);color:var(--yk);padding:0 4px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stack span{font-size:13px;padding:3px 9px;background:var(--con);border-radius:3px}
+
+.dia{background:var(--box);border:1px solid var(--line);padding:clamp(12px,2vw,24px);margin-bottom:28px}
+.dia .scroll{overflow-x:auto}
+.dia svg{min-width:760px}
+.dia figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 28px;margin:8px 0 32px;padding:0;list-style:none;counter-reset:f}
+.flow li{border-top:3px solid var(--ink);padding-top:12px;font-size:16px}
+.flow li b{display:block;margin-bottom:4px}
+
+.bring{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:32px 40px}
+.bring h3{font-size:19px;margin-bottom:8px}
+.bring p{font-size:16px;color:var(--soft)}
+
+.tl{display:grid;gap:10px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center}
+.row .lbl{font-size:15px;line-height:1.3}
+.row .lbl small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;height:32px;background:var(--con2);border-radius:3px}
+.bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ink);color:var(--bg);font-size:13px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.bar.y{background:var(--y);color:var(--yk)}
+.axis{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;font-size:13px;color:var(--soft)}
+.axis div{position:relative;height:18px}.axis span{position:absolute;transform:translateX(-50%)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:40px}
+.skills h3{font-size:16px;color:var(--soft);font-weight:500;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--con);border-radius:3px;padding:6px 12px;font-size:15px}
+
+#contact{background:var(--ink);color:var(--bg)}
+#contact .btn{border-color:var(--bg)}
+#contact .addr,#contact .lede{color:inherit;opacity:.8}
+
+
+@media(max-width:900px){.hero,.chead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}.row{gap:4px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="in"><b>Pravin Thiagalingam</b><div class="scroll"><a href="#home">Home</a><a href="#car">Car</a><a href="#cloud">Cloud</a><a href="#bring">What I bring</a><a href="#career">Career</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band">
+<div class="wrap">
+<div class="hero">
+<div>
+<h1>Pravin Thiagalingam</h1>
+<p class="tag">Software engineering leader. I build systems that listen, see and act: in the home, in the car, and in the cloud.</p>
+<p class="lede">For eight years at Amazon I've followed one problem across three very different platforms. First it was smart home devices on millions of Echos. Then voice assistants that ship in BMW and MINI cars. Most recently, the cloud backend for an ambient AI platform. Each move meant learning a new stack quickly and leading a team through it.</p>
+<p class="lede">Next I want to bring that range to backend and full-stack teams that build distributed, event-driven and AI-powered products.</p>
+<div class="cta">
+<a class="btn p" href="https://www.linkedin.com/in/pthiagal" target="_blank" rel="noopener">Connect on LinkedIn</a>
+</div>
+<div class="addr">Toronto, Ontario · linkedin.com/in/pthiagal</div>
+</div>
+
+<svg viewBox="0 0 720 540" role="img" aria-label="Four illustrated scenes along a timeline: an Echo speaker in a living room from 2018, the Orion spacecraft circling the Moon carrying Alexa on Artemis I, a car dashboard with a wide curved display and a round display from 2021, and a home connected to a glowing cloud AI platform from 2024.">
+<defs>
+<linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#2a7fff"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a38"/><stop offset="1" stop-color="#111"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b8fb3"/><stop offset="1" stop-color="#26394d"/></linearGradient>
+<radialGradient id="mn" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#f2f1ec"/><stop offset=".7" stop-color="#b9b8b1"/><stop offset="1" stop-color="#7d7c76"/></radialGradient>
+<linearGradient id="hull" x1="0" x2="1"><stop offset="0" stop-color="#e9ebef"/><stop offset="1" stop-color="#9aa0ab"/></linearGradient>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16213d"/><stop offset=".65" stop-color="#3b4f86"/><stop offset="1" stop-color="#c98a7a"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe600" stop-opacity=".55"/><stop offset="1" stop-color="#ffe600" stop-opacity="0"/></radialGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd6e6"/></linearGradient>
+<clipPath id="p1"><rect x="0" y="0" width="174" height="440"/></clipPath>
+<clipPath id="p2"><rect x="182" y="0" width="174" height="440"/></clipPath>
+<clipPath id="p3"><rect x="364" y="0" width="174" height="440"/></clipPath>
+<clipPath id="p4"><rect x="546" y="0" width="174" height="440"/></clipPath>
+<clipPath id="mc"><circle cx="292" cy="230" r="70"/></clipPath>
+</defs>
+
+<!-- 1 home -->
+<g clip-path="url(#p1)">
+<rect x="0" y="0" width="174" height="440" fill="var(--con)"/>
+<rect x="0" y="310" width="174" height="130" fill="var(--con2)"/>
+<rect x="104" y="92" width="52" height="70" rx="3" fill="var(--box)" stroke="var(--line)"/><rect x="111" y="99" width="38" height="56" fill="#9fb6c9"/>
+<path d="M111 155 l13-22 9 12 8-8 8 18z" fill="#6f8aa0"/>
+<rect x="14" y="300" width="146" height="11" rx="2" fill="#8a6a4a"/><rect x="14" y="311" width="146" height="6" fill="#6b5038"/>
+<ellipse cx="62" cy="298" rx="36" ry="7" fill="#000" opacity=".18"/>
+<rect x="30" y="214" width="64" height="84" rx="10" fill="#2f2f2d"/>
+<rect x="30" y="214" width="20" height="84" rx="8" fill="#3c3c3a"/>
+<ellipse cx="62" cy="216" rx="32" ry="8" fill="#444442"/>
+<ellipse cx="62" cy="216" rx="29" ry="6" fill="none" stroke="url(#ring)" stroke-width="4"/>
+<g stroke="var(--soft)" stroke-width="2" fill="none" opacity=".7"><path d="M102 196 q10 9 0 20"/><path d="M109 188 q18 17 0 36"/></g>
+<path d="M134 210 q-14 0-14 16 0 9 7 14 v7 h14 v-7 q7-5 7-14 0-16-14-16z" fill="var(--y)"/><rect x="127" y="247" width="14" height="9" fill="#777"/>
+<line x1="134" y1="256" x2="134" y2="300" stroke="#777" stroke-width="2"/>
+<text x="16" y="40" font-size="22" font-weight="600" fill="var(--ink)">Home</text>
+<text x="16" y="62" font-size="14" fill="var(--soft)">Echo devices</text>
+<text x="16" y="360" font-size="14" fill="var(--ink)">Local Voice Control</text>
+<text x="16" y="380" font-size="14" fill="var(--ink)">Smart Home Skill</text>
+</g>
+
+<!-- 2 moon -->
+<g clip-path="url(#p2)">
+<rect x="182" y="0" width="174" height="440" fill="#07080d"/>
+<g fill="#fff"><circle cx="200" cy="96" r="1.2"/><circle cx="240" cy="120" r="1"/><circle cx="338" cy="90" r="1.4"/><circle cx="320" cy="140" r="1"/><circle cx="196" cy="330" r="1"/><circle cx="346" cy="350" r="1.2"/><circle cx="260" cy="400" r="1"/><circle cx="214" cy="180" r="1"/><circle cx="300" cy="80" r="1"/></g>
+<circle cx="292" cy="230" r="70" fill="url(#mn)"/>
+<g clip-path="url(#mc)">
+<circle cx="270" cy="208" r="13" fill="#a3a29b"/><circle cx="272" cy="210" r="10" fill="#bdbcb5"/>
+<circle cx="312" cy="254" r="16" fill="#a3a29b"/><circle cx="314" cy="256" r="12" fill="#c6c5be"/>
+<circle cx="262" cy="262" r="7" fill="#a3a29b"/><circle cx="318" cy="196" r="5" fill="#a3a29b"/>
+<circle cx="334" cy="262" r="72" fill="#000" opacity=".35"/>
+</g>
+<ellipse cx="272" cy="236" rx="92" ry="40" fill="none" stroke="var(--y)" stroke-width="1.6" stroke-dasharray="3 6" transform="rotate(-18 272 236)"/>
+<g transform="translate(208 276) rotate(-30) scale(.7)">
+<rect x="-46" y="-38" width="34" height="10" fill="#26408f" stroke="#7c93d6"/>
+<rect x="12" y="-38" width="34" height="10" fill="#26408f" stroke="#7c93d6"/>
+<rect x="-14" y="-20" width="28" height="26" rx="2" fill="#d6d9df"/>
+<rect x="-5" y="-30" width="10" height="12" fill="#2a3242"/>
+<path d="M-18 6 h36 l-8 24 h-20z" fill="url(#hull)"/>
+<circle cx="0" cy="16" r="3" fill="#5fd0ff"/>
+</g>
+<text x="198" y="40" font-size="22" font-weight="600" fill="#eef0f5">Moon</text>
+<text x="198" y="62" font-size="14" fill="#9aa3b5">Callisto on Artemis I</text>
+<text x="198" y="360" font-size="14" fill="#eef0f5">Alexa aboard Orion,</text>
+<text x="198" y="380" font-size="14" fill="#eef0f5">no cloud needed</text>
+</g>
+
+<!-- 3 car -->
+<g clip-path="url(#p3)">
+<rect x="364" y="0" width="174" height="440" fill="#2b2b29"/>
+<path d="M364 0 h174 v150 q-87-34-174 0z" fill="url(#glass)"/>
+<path d="M364 158 q87-40 174 0 v64 h-174z" fill="#1d1d1c"/>
+<path d="M374 160 q77-28 154 0 l-3 30 q-74-24-148 0z" fill="url(#scr)" stroke="#555"/>
+<path d="M384 168 q22-6 46-8 v16 q-22 2-44 8z" fill="#2a7fff" opacity=".85"/>
+<path d="M438 158 q40-2 78 8 l-2 15 q-37-7-76-7z" fill="#3c3c3a"/>
+<rect x="444" y="162" width="36" height="4" rx="2" fill="#9fb6c9"/><rect x="444" y="170" width="56" height="4" rx="2" fill="#666"/>
+<circle cx="451" cy="268" r="34" fill="#111" stroke="#666" stroke-width="3"/>
+<circle cx="451" cy="268" r="26" fill="none" stroke="var(--y)" stroke-width="4" stroke-dasharray="100 200" transform="rotate(-90 451 268)"/>
+<circle cx="451" cy="268" r="7" fill="#5fd0ff"/>
+<path d="M386 440 a65 65 0 0 1 130 0" fill="none" stroke="#111" stroke-width="16"/>
+<text x="380" y="40" font-size="22" font-weight="600" fill="#f1f1ee">Car</text>
+<text x="380" y="62" font-size="14" fill="#c9c9c2">BMW, MINI, Stellantis</text>
+<text x="380" y="340" font-size="14" fill="#f1f1ee">Curved display</text>
+<text x="380" y="360" font-size="14" fill="#f1f1ee">and round OLED</text>
+</g>
+
+<!-- 4 cloud -->
+<g clip-path="url(#p4)">
+<rect x="546" y="0" width="174" height="440" fill="url(#dusk)"/>
+<g fill="#fff" opacity=".7"><circle cx="566" cy="90" r="1"/><circle cx="700" cy="76" r="1.2"/><circle cx="690" cy="130" r="1"/></g>
+<circle cx="633" cy="176" r="78" fill="url(#glow)"/>
+<path d="M572 206 q-22 0-22-22 0-20 22-22 4-30 34-30 18 0 28 14 8-8 20-8 24 0 26 26 20 2 20 22 0 20-22 20z" fill="url(#cl)"/>
+<ellipse cx="633" cy="182" rx="44" ry="15" fill="none" stroke="#3b4f86" stroke-width="1.4" opacity=".6"/>
+<circle cx="633" cy="182" r="9" fill="#16213d"/>
+<g fill="#3b4f86"><circle cx="589" cy="182" r="5"/><circle cx="677" cy="182" r="5"/><circle cx="612" cy="169" r="4"/><circle cx="656" cy="195" r="4"/></g>
+<circle cx="656" cy="169" r="5" fill="var(--y)" stroke="#16213d"/>
+<g stroke="#16213d" stroke-width="1.2" opacity=".5"><line x1="633" y1="182" x2="589" y2="182"/><line x1="633" y1="182" x2="677" y2="182"/><line x1="633" y1="182" x2="612" y2="169"/><line x1="633" y1="182" x2="656" y2="195"/><line x1="633" y1="182" x2="656" y2="169"/></g>
+<g stroke="var(--y)" stroke-width="2" stroke-dasharray="2 6" fill="none"><path d="M604 300 q-6-40 8-84"/><path d="M662 300 q6-40-8-84"/></g>
+<path d="M584 330 l40-34 40 34 v60 h-80z" fill="#16213d"/>
+<path d="M578 334 l46-40 46 40" fill="none" stroke="#0d1428" stroke-width="6" stroke-linejoin="round"/>
+<rect x="596" y="344" width="18" height="16" fill="var(--y)" opacity=".9"/><rect x="634" y="344" width="18" height="16" fill="var(--y)" opacity=".6"/>
+<rect x="613" y="366" width="22" height="24" fill="#0d1428"/>
+<rect x="546" y="390" width="174" height="50" fill="#0d1428"/>
+<text x="562" y="40" font-size="22" font-weight="600" fill="#ffffff">Cloud</text>
+<text x="562" y="62" font-size="14" fill="#d7def0">Ambient AI platform</text>
+<text x="562" y="418" font-size="14" fill="#ffffff">Home sensing to</text>
+<text x="562" y="436" font-size="14" fill="#ffffff">insights on AWS</text>
+</g>
+
+<!-- timeline -->
+<line x1="0" y1="482" x2="720" y2="482" stroke="var(--ink)" stroke-width="2"/>
+<g fill="var(--ink)"><circle cx="87" cy="482" r="7"/><circle cx="269" cy="482" r="7"/><circle cx="451" cy="482" r="7"/></g>
+<circle cx="633" cy="482" r="9" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/>
+<g font-size="14" text-anchor="middle" fill="var(--ink)"><text x="87" y="512">2018</text><text x="269" y="512">2020 · flew 2022</text><text x="451" y="512">2021</text><text x="633" y="512">2024 to 2026</text></g>
+</svg>
+</div>
+
+<div class="figs">
+<div class="hl"><b>8 years</b><span>at Amazon, from SDE I to senior engineer and lead architect</span></div>
+<div><b>Millions</b><span>of BMW and MINI vehicles carrying my in-car voice work</span></div>
+<div><b>Millions</b><span>of Echo devices running the Hybrid Engine and Smart Home Skill I built</span></div>
+<div><b>3</b><span>platforms led: smart home devices, in-vehicle OS, and cloud AI</span></div>
+</div>
+<p class="note">In-car work ships in model year 2024 and later BMWs with the Curved Display, and in new MINIs with the round OLED display.</p>
+</div>
+</header>
+
+<section id="home" class="band chap">
+<div class="wrap">
+<div class="chead">
+<div><div class="k">Chapter one · 2018 to 2024</div><h2>The home: making Alexa work without the cloud</h2></div>
+<div><p class="lede">I joined Amazon's Alexa Hybrid Engine team right out of Waterloo. The engine runs speech and language processing on the device itself, so Echo devices can control your smart home quickly, even when the internet is down. I learned to ship production C++ to a fleet of millions, where a race condition doesn't stay small for long. The same engine later took Alexa to the Moon: Callisto, the Alexa demonstration that flew on NASA's Artemis I in 2022, used it to answer without a connection, and I made sure the skill architecture ran on Callisto's development hardware.</p></div>
+</div>
+<div class="items">
+<div class="item"><h3>Local Voice Control on Echo</h3>
+<p>I built and maintained the on-device engine that handles voice requests locally on Echo devices, shipped in monthly Fire OS and Vega OS releases.</p>
+<p>I also designed the engine's first parallel, asynchronous execution path. That meant finding and fixing race conditions and connection-ordering bugs in code that assumed one request at a time.</p>
+<div class="res"><b>Millions of Echo devices</b> run the engine.</div>
+<div class="stack"><span>C++</span><span>Concurrency</span><span>Embedded Linux</span></div></div>
+<div class="item"><h3>Modernizing the Smart Home Skill</h3>
+<p>I heavily reworked the Smart Home Skill that runs locally on Echo devices. I fixed memory leaks, added abstractions for platform-specific code, and decoupled it from the core engine.</p>
+<p>In a self-started hackathon project, I moved it onto its own version set and CI/CD pipeline. Then I handed ownership to the Smart Home team with recorded walkthroughs and a standard operating procedure.</p>
+<div class="res">Releases went from a manual, cross-team process to <b>a few clicks</b>.</div>
+<div class="stack"><span>CI/CD</span><span>Release engineering</span><span>Android</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="car" class="band chap alt">
+<div class="wrap">
+<div class="chead">
+<div><div class="k">Chapter two · 2021 to 2026</div><h2>The car: voice assistants that drive a launch</h2></div>
+<div><p class="lede">When the senior engineer leading our automotive work left in December 2021, I became the team's technical lead. I took the same hybrid engine into cars, where the constraints are different. You get a fixed launch date set by the carmaker, partner engineers on another continent, and features that must keep working when the car drives out of coverage.</p></div>
+</div>
+<div class="items">
+<div class="item"><h3>BMW and MINI production launch</h3>
+<p>I led the BMW partnership technically through its 2023 production launch. I ran the weekly engineering sync, held workshops on site in Porto, and led a hands-on workshop for BMW engineers in Toronto.</p>
+<p>I built Custom Events and Directives, a two-way channel that lets carmakers control vehicle features through Alexa skills. I also unblocked launch when BMW needed a single-APK build, by splitting the shared SDK into its own library.</p>
+<div class="res">Ships in model year 2024 and later <b>BMWs with the Curved Display</b> and <b>MINIs with the round OLED display</b>.</div>
+<div class="stack"><span>Android</span><span>Kotlin and Java</span><span>Partner engineering</span></div></div>
+<div class="item"><h3>Local Voice Control for Stellantis</h3>
+<p>I was tech lead for voice control on Vega OS, Amazon's new in-vehicle OS, for Stellantis. It was a director-level goal. I scoped the roadmap, owned the architecture, and hit the developer release milestone after losing half the team to another program.</p>
+<p>As senior engineer I delivered the first working version, including a new architecture for invoking agents built by third-party developers.</p>
+<div class="res">Hit the <b>developer release milestone</b> with half the team, then delivered the first working version.</div>
+<div class="stack"><span>Vega OS</span><span>C++</span><span>Architecture</span></div></div>
+<div class="item"><h3>Local Skill Endpoints</h3>
+<p>I proposed building on-device skills as endpoints. On-device apps can call them directly, and cloud services can reach them through the Alexa Voice Service protocol.</p>
+<p>The principal engineer first preferred the existing approach. I won him over with a phased plan: offline first, then cloud execution once the skills matured. Partner teams reused my design in their own docs, and the support channel I started grew to 64 members.</p>
+<div class="res">Adopted as the strategy for <b>moving in-car domains onto the device</b>.</div>
+<div class="stack"><span>System design</span><span>APIs and protocols</span><span>Influence</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="cloud" class="band chap">
+<div class="wrap">
+<div class="chead">
+<div><div class="k">Chapter three · 2024 to 2026</div><h2>The cloud: an ambient AI platform, from the first commit</h2></div>
+<div><p class="lede">As a senior engineer I became lead architect of HAPPE, the Hybrid Ambient Processing Engine. It is the platform behind an unannounced, organization-wide ambient AI initiative. HAPPE takes live audio and video from devices, runs it through a graph of AI tasks and workflows, and talks back to the device. I designed it, deployed it on AWS with CDK, built its CI/CD pipeline, and led its team as it grew from 2 to 4 engineers.</p></div>
+</div>
+
+<figure class="dia" style="margin-inline:0">
+<div class="scroll">
+<svg viewBox="0 0 1100 600" role="img" aria-label="HAPPE architecture. An Echo device streams audio and video over WebRTC to a receiver that correlates the streams and publishes frame buffers to the event bus. Tasks subscribed to that event type produce transcripts, speaker and person identification, summaries and insights, and can re-ingest results as new events. Workflows trigger on a cadence or on an insight and start more tasks. Results return to devices through the Alexa Voice Service protocol as voice, visual or silent messages, and insights are stored in a Neo4j graph.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#b8a400"/></marker>
+</defs>
+<!-- HAPPE frame -->
+<rect x="200" y="20" width="880" height="500" rx="6" fill="var(--con2)" stroke="var(--line)"/>
+<text x="222" y="50" font-size="18" font-weight="600" fill="var(--ink)">HAPPE · Hybrid Ambient Processing Engine</text>
+<text x="222" y="72" font-size="13" fill="var(--soft)">on AWS, deployed with CDK, released through CI/CD</text>
+
+<!-- device -->
+<text x="20" y="50" font-size="15" font-weight="600" fill="var(--ink)">Devices</text>
+<rect x="20" y="130" width="150" height="120" rx="6" fill="var(--box)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="40" y="148" width="110" height="64" rx="3" fill="#2f2f2d"/><circle cx="95" cy="156" r="3" fill="#5fd0ff"/>
+<rect x="52" y="168" width="86" height="34" fill="#3c3c3a"/>
+<text x="95" y="236" font-size="14" text-anchor="middle" fill="var(--ink)">Echo: audio + video</text>
+<rect x="20" y="360" width="150" height="120" rx="6" fill="var(--box)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="95" y="388" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600">Back to device</text>
+<g font-size="13" fill="var(--soft)" text-anchor="middle"><text x="95" y="414">voice</text><text x="95" y="436">visual</text><text x="95" y="458">silent</text></g>
+
+<!-- receiver -->
+<rect x="230" y="120" width="170" height="140" rx="6" fill="var(--box)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="315" y="146" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">Stream receiver</text>
+<rect x="246" y="160" width="138" height="26" rx="3" fill="var(--con)"/><text x="315" y="178" font-size="12" text-anchor="middle" fill="var(--ink)">pluggable adapters</text>
+<rect x="246" y="192" width="138" height="26" rx="3" fill="var(--con)"/><text x="315" y="210" font-size="12" text-anchor="middle" fill="var(--ink)">correlate audio + video</text>
+<rect x="246" y="224" width="138" height="26" rx="3" fill="var(--con)"/><text x="315" y="242" font-size="12" text-anchor="middle" fill="var(--ink)">frame buffers</text>
+<line x1="170" y1="190" x2="226" y2="190" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/>
+<text x="198" y="180" font-size="12" text-anchor="middle" fill="var(--soft)">WebRTC</text>
+
+<!-- event bus -->
+<rect x="450" y="100" width="54" height="400" rx="4" fill="var(--ink)"/>
+<text transform="translate(483 300) rotate(-90)" font-size="15" font-weight="600" fill="var(--bg)" text-anchor="middle">Event bus · typed pub/sub</text>
+<line x1="400" y1="190" x2="446" y2="190" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/>
+<text x="425" y="112" font-size="11" text-anchor="middle" fill="var(--soft)">event type:</text>
+<text x="425" y="126" font-size="11" text-anchor="middle" fill="var(--soft)">av frames</text>
+
+<!-- tasks -->
+<text x="560" y="106" font-size="15" font-weight="600" fill="var(--ink)">Tasks · subscribers by event type</text>
+<g font-size="13" fill="var(--ink)">
+<rect x="560" y="120" width="190" height="40" rx="4" fill="var(--box)" stroke="var(--ink)"/><text x="576" y="145">Diarized transcripts</text>
+<rect x="560" y="170" width="190" height="40" rx="4" fill="var(--box)" stroke="var(--ink)"/><text x="576" y="195">Audio summaries</text>
+<rect x="560" y="220" width="190" height="40" rx="4" fill="var(--box)" stroke="var(--ink)"/><text x="576" y="245">Speaker identification</text>
+<rect x="560" y="270" width="190" height="40" rx="4" fill="var(--box)" stroke="var(--ink)"/><text x="576" y="295">Person identification</text>
+<rect x="560" y="320" width="190" height="40" rx="4" fill="var(--box)" stroke="var(--ink)"/><text x="576" y="345">Visual summaries</text>
+</g>
+<rect x="560" y="370" width="190" height="40" rx="4" fill="var(--y)" stroke="#111"/><text x="576" y="395" font-size="13" font-weight="600" fill="#111">Insights</text>
+<g stroke="var(--ink)" stroke-width="1.5"><line x1="504" y1="140" x2="556" y2="140" marker-end="url(#a)"/><line x1="504" y1="190" x2="556" y2="190" marker-end="url(#a)"/><line x1="504" y1="240" x2="556" y2="240" marker-end="url(#a)"/><line x1="504" y1="290" x2="556" y2="290" marker-end="url(#a)"/><line x1="504" y1="340" x2="556" y2="340" marker-end="url(#a)"/><line x1="504" y1="390" x2="556" y2="390" marker-end="url(#a)"/></g>
+<text x="770" y="115" font-size="12" fill="var(--soft)">fine-tuned models, LangChain and LangGraph</text>
+
+<!-- reingest loop -->
+<path d="M750 165 C800 165 800 90 700 90 L530 90 Q514 90 510 100" fill="none" stroke="#b8a400" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ay)"/>
+<text x="640" y="82" font-size="12" text-anchor="middle" fill="var(--soft)">results re-ingested as new events, when a task chooses</text>
+
+<!-- workflows -->
+<rect x="820" y="150" width="230" height="150" rx="6" fill="var(--box)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="840" y="178" font-size="15" font-weight="600" fill="var(--ink)">Workflows</text>
+<text x="840" y="202" font-size="13" fill="var(--soft)">run alongside tasks</text>
+<circle cx="852" cy="236" r="13" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M852 228 v8 h6" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+<text x="874" y="241" font-size="13" fill="var(--ink)">trigger on a cadence</text>
+<rect x="840" y="258" width="24" height="18" rx="3" fill="var(--y)"/>
+<text x="874" y="272" font-size="13" fill="var(--ink)">or on a specific insight</text>
+<path d="M750 390 C800 390 800 280 816 270" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M935 300 C935 470 520 470 508 470" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/>
+<text x="760" y="456" font-size="12" text-anchor="middle" fill="var(--soft)">workflows publish events that start more tasks</text>
+
+<!-- graph -->
+<rect x="820" y="330" width="230" height="90" rx="6" fill="var(--box)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="840" y="358" font-size="15" font-weight="600" fill="var(--ink)">Household graph</text>
+<text x="840" y="380" font-size="13" fill="var(--soft)">insights stored in Neo4j</text>
+<g fill="var(--ink)"><circle cx="1000" cy="365" r="6"/><circle cx="1030" cy="390" r="5"/><circle cx="995" cy="400" r="4"/></g>
+<g stroke="var(--ink)"><line x1="1000" y1="365" x2="1030" y2="390"/><line x1="1000" y1="365" x2="995" y2="400"/><line x1="1030" y1="390" x2="995" y2="400"/></g>
+<line x1="750" y1="400" x2="816" y2="390" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#a)"/>
+
+<!-- AVS out -->
+<path d="M450 480 L250 480 Q230 480 230 470 L230 430 L174 430" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/>
+<rect x="240" y="400" width="190" height="56" rx="4" fill="var(--box)" stroke="var(--ink)"/>
+<text x="335" y="424" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">Alexa Voice Service</text>
+<text x="335" y="444" font-size="12" text-anchor="middle" fill="var(--soft)">protocol back to devices</text>
+
+<text x="640" y="560" font-size="13" text-anchor="middle" fill="var(--soft)">One example flow. Every arrow inside the frame is an event on the bus, so new tasks and workflows plug in without changing the others.</text>
+</svg>
+</div>
+<figcaption>HAPPE, simplified to one flow. The stream adapters are only the entry point. Most of the platform is the event bus, the task and workflow runtime, and the path back to devices.</figcaption>
+</figure>
+
+<ol class="flow">
+<li><b>Ingest</b>An Echo streams audio and video over WebRTC. The receiver correlates the two streams and publishes frame buffers to the event bus under a specific event type.</li>
+<li><b>Process</b>Every task subscribed to that type picks up the message. Tasks produce diarized transcripts, audio and visual summaries, speaker and person identification, and insights.</li>
+<li><b>Re-ingest</b>A task can publish its results back to the bus as new events, so other tasks can build on them.</li>
+<li><b>Orchestrate</b>Workflows run in parallel. They trigger on a cadence or when a particular insight appears, and start more tasks.</li>
+<li><b>Respond</b>Messages go back to devices through the Alexa Voice Service protocol, as voice, visual or silent updates.</li>
+</ol>
+
+<div class="items">
+<div class="item"><h3>Backend architecture</h3><p>I designed HAPPE's event-driven core: a typed pub/sub bus, a pluggable task runtime, re-ingestion of results, and workflows triggered on a schedule or by an event.</p><div class="stack"><span>Distributed systems</span><span>Pub/sub</span><span>WebRTC</span></div></div>
+<div class="item"><h3>AI integration</h3><p>Tasks run applied scientists' fine-tuned models through LangChain and LangGraph. Insights land in a Neo4j household graph.</p><div class="stack"><span>LLM pipelines</span><span>LangGraph</span><span>Neo4j</span></div></div>
+<div class="item"><h3>Infrastructure and team</h3><p>I deployed HAPPE on AWS with CDK and built its build and release pipeline. Early prototypes ran on SQS frame-buffer messages. I led the team as it grew from 2 to 4 engineers.</p><div class="stack"><span>AWS CDK</span><span>SQS</span><span>CI/CD</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="bring" class="band chap alt">
+<div class="wrap">
+<div class="chead">
+<div><div class="k">For backend and full-stack teams</div><h2>What carries over to your stack</h2></div>
+<div><p class="lede">The platforms changed every few years. The skills underneath didn't: designing systems that stay correct under concurrency, defining the contracts between services, shipping reliably, and getting many teams to agree.</p></div>
+</div>
+<div class="bring">
+<div><h3>Distributed, event-driven systems</h3><p>I designed a typed pub/sub platform with fan-out, re-ingestion and triggered workflows, and debugged the hard concurrency bugs of a parallel execution engine.</p></div>
+<div><h3>APIs and protocols</h3><p>I built two-way device–cloud channels (Custom Events and Directives, and Local Skill Endpoints over the Alexa Voice Service protocol) used by partner teams and carmakers.</p></div>
+<div><h3>Cloud and delivery</h3><p>I've used AWS with CDK, SQS and CI/CD pipelines, turned manual releases into a few clicks, and written release runbooks that teams still follow.</p></div>
+<div><h3>Learning a new stack quickly</h3><p>I've worked across embedded Linux, Android, a brand-new in-vehicle OS and a cloud AI platform.</p></div>
+<div><h3>Technical leadership</h3><p>I set direction on ambiguous projects, won over principal engineers with phased plans, and kept launches on track after losing half the team.</p></div>
+<div><h3>Building teams</h3><p>I interviewed 40+ candidates, hired 6+ engineers directly, mentored new hires and interns, and led partner workshops in Porto, Toronto and San Jose.</p></div>
+</div>
+</div>
+</section>
+
+<section id="career" class="band chap">
+<div class="wrap">
+<h2 style="margin-bottom:28px">Career</h2>
+<div class="tl" id="tl"></div>
+<div class="axis" id="axis"><span></span><div></div></div>
+<div class="skills" id="sk"></div>
+<p style="margin-top:40px"><b>University of Waterloo</b> · Bachelor of Computer Science, Honours Co-op, 2018</p>
+</div>
+</section>
+
+<footer id="contact" class="band">
+<div class="wrap">
+<h2 style="max-width:none">Let's talk</h2>
+<p class="lede" style="margin-top:16px">I'm looking for backend, full-stack and technical leadership roles. I'm based in Toronto.</p>
+<div class="cta">
+<a class="btn p" href="https://www.linkedin.com/in/pthiagal" target="_blank" rel="noopener">Connect on LinkedIn</a>
+</div>
+<div class="addr">linkedin.com/in/pthiagal</div>
+</div>
+</footer>
+
+<script>
+{
+const s=2014,e=2026.6,span=e-s,pct=y=>((y-s)/span*100).toFixed(2);
+const tl=[
+["Engineering internships","Coursera, Minted, SMART, Intellisoft",2014,2017.9,"Internships",0],
+["Software Development Engineer I","Amazon · Alexa Hybrid Engine",2018.35,2020.55,"SDE I · home",0],
+["Software Development Engineer II","Tech lead from December 2021",2020.55,2024.25,"SDE II · home and car",0],
+["Senior SDE (SDE III)","Lead architect, HAPPE",2024.25,2026.4,"Senior · car and cloud",1]
+];
+document.getElementById('tl').innerHTML=tl.map(r=>`<div class="row"><div class="lbl">${r[0]}<small>${r[1]}</small></div><div class="track"><div class="bar${r[5]?' y':''}" style="left:${pct(r[2])}%;width:${pct(s+r[3]-r[2])}%">${r[4]}</div></div></div>`).join('');
+document.querySelector('#axis div').innerHTML=[2014,2016,2018,2020,2022,2024,2026].map(y=>`<span style="left:${pct(y)}%">${y}</span>`).join('');
+const sk=[
+["Languages",["C++","Python","TypeScript / JavaScript","Java","Kotlin","SQL"]],
+["Backend and systems",["Distributed, event-driven systems","Pub/sub","WebRTC","Concurrency","API and protocol design","Real-time audio and video"]],
+["Cloud, data and AI",["AWS (CDK, SQS)","Neo4j","LLM pipelines (LangChain, LangGraph)","CI/CD","Release management"]],
+["Platforms",["Embedded Linux","Android","Vega OS","Fire OS"]]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
