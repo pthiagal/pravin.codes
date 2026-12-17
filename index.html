@@ -33,6 +33,14 @@ nav b{font-weight:600;margin-right:auto;white-space:nowrap}
 nav .scroll{display:flex;gap:20px;white-space:nowrap}
 nav a{text-decoration:none;font-size:15px;padding:12px 0;color:var(--soft)}
 nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+.mbtn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:4px}
+.mbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mbtn svg{width:22px;height:22px}
+.mbtn .x,nav.open .mbtn .bars{display:none}nav.open .mbtn .x{display:block}
+@media(max-width:760px){.mbtn{display:inline-flex}
+nav .scroll{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px) 8px;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+nav.open .scroll{display:flex}
+nav .scroll a{padding:14px 0;font-size:17px;color:var(--ink);border-top:1px solid var(--line)}}
 
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(42px,5.6vw,68px);font-weight:300;letter-spacing:-.015em}
@@ -103,7 +111,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 </head>
 <body>
 
-<nav aria-label="Sections"><div class="in"><b>Pravin Thiagalingam</b><div class="scroll"><a href="#home">Home</a><a href="#car">Car</a><a href="#cloud">Cloud</a><a href="#bring">What I bring</a><a href="#career">Career</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Sections" id="nav"><div class="in"><b>Pravin Thiagalingam</b><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="scroll" id="navlinks"><a href="#home">Home</a><a href="#car">Car</a><a href="#cloud">Cloud</a><a href="#bring">What I bring</a><a href="#career">Career</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="band">
 <div class="wrap">
@@ -467,6 +475,12 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 
 <script>
 {
+const nav=document.getElementById('nav'),mb=document.getElementById('mbtn');
+const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+document.getElementById('navlinks').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)});
 const s=2014,e=2026.6,span=e-s,pct=y=>((y-s)/span*100).toFixed(2);
 const tl=[
 ["Engineering internships","Coursera, Minted, SMART, Intellisoft",2014,2017.9,"Internships",0],
